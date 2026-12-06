@@ -918,7 +918,7 @@ export async function geotagArticles(articles, rawOptions = {}) {
   const mode = resolveMode(options);
 
   if (articles.length === 0) {
-    return [];
+    return { articles: [], modelUsageCounts: {}, errorSummaries: [] };
   }
 
   if (mode === "mock") {
@@ -926,7 +926,7 @@ export async function geotagArticles(articles, rawOptions = {}) {
     logger.info("Geotagging completed in mock mode", {
       count: mocked.length
     });
-    return mocked;
+    return { articles: mocked, modelUsageCounts: {}, errorSummaries: [] };
   }
 
   const chunks = chunkArticles(articles, Math.max(1, options.batchSize));
